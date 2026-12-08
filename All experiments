@@ -1,0 +1,1574 @@
+Experiment 1: Version Control Using Git
+CO1
+1. Aim
+To use Git commands for version control by initializing a repository, adding and committing website files, and creating a feature branch for the Projects section of a personal portfolio website.
+2. Required software
+- Git
+- Visual Studio Code (VS Code)
+- Command Prompt / PowerShell / Git Bash
+- Web browser (optional)
+3. Related theory
+Git is a distributed version control system used to track changes in files and source code.
+
+It helps developers:
+- Track changes made to files.
+- Restore previous versions.
+- Work on different features using branches.
+- Collaborate without losing previous code.
+Important terms:
+- Repository: A folder where Git tracks project files.
+- Commit: A saved snapshot of changes.
+- Branch: A separate development line.
+- Staging: Selecting files before committing.
+- Working directory: The folder where you edit files.
+4. Procedure (step by step)
+Step 1: Check whether Git is installed.
+
+Open PowerShell or Git Bash.
+git --version
+
+
+Expected output:
+git version 2.x.x
+
+
+Step 2: Configure Git username and email.
+git config --global user.name "Your Name"
+git config --global user.email "your@email.com"
+
+
+Check configuration:
+git config --list
+
+
+Step 3: Create a project folder.
+mkdir Portfolio
+cd Portfolio
+
+
+Step 4: Initialize a Git repository.
+git init
+
+
+Expected output:
+Initialized empty Git repository
+
+
+Step 5: Create website files.
+echo "<h1>My Portfolio</h1>" > index.html
+echo "body { background-color: lightblue; }" > style.css
+
+
+Step 6: Check repository status.
+git status
+
+
+You should see untracked files such as index.html and style.css.
+
+Step 7: Add files to staging.
+git add .
+
+
+Step 8: Commit the files.
+git commit -m "Initial portfolio website"
+
+
+Step 9: Create a feature branch for Projects.
+git branch projects
+
+
+Switch to that branch:
+git switch projects
+
+
+Alternatively:
+git checkout -b projects
+
+
+Step 10: Verify the branch.
+git branch
+
+
+Expected output:
+* projects
+  master
+
+
+(The default branch may be named main instead of master.)
+
+Step 11: View commit history.
+git log --oneline
+
+
+5. Expected output
+
+
+
+
+
+
+
+
+medium.com
+
+
+- Git repository successfully initialized.
+- Website files added and committed.
+- A separate Projects branch created.
+- Commit history displayed successfully.
+6. Conclusion
+Thus, Git commands were successfully used to initialize a repository, track website files, commit changes and create a separate feature branch for project development.
+
+Experiment 2: Version Control and Synchronization Using GitHub
+CO1
+1. Aim
+To synchronize a local Git repository with GitHub and perform operations such as pushing, pulling, cloning and checking repository status.
+2. Required software
+- Git
+- GitHub account
+- VS Code
+- Command Prompt / Git Bash
+- Internet connection
+3. Related theory
+GitHub is a cloud-based platform used to host Git repositories.
+
+Git manages versions locally, whereas GitHub allows developers to store and collaborate on repositories online.
+
+Important operations:
+- Clone: Download a remote repository.
+- Push: Upload local commits to GitHub.
+- Pull: Download and integrate remote changes.
+- Fetch: Download remote changes without merging.
+- Remote: A connection to a remote repository.
+4. Procedure
+Step 1: Create a repository on GitHub.
+1. Open GitHub.
+2. Log in.
+3. Click the + icon.
+4. Select New repository.
+5. Enter the repository name Portfolio.
+6. Select Public or Private.
+7. Click Create repository.
+Step 2: Open your local project folder.
+cd Portfolio
+
+
+Step 3: Add the GitHub remote repository.
+
+Copy your repository HTTPS URL from GitHub.
+git remote add origin https://github.com/USERNAME/Portfolio.git
+
+
+Replace USERNAME with your GitHub username.
+
+Step 4: Check remote connection.
+git remote -v
+
+
+Expected output:
+origin  https://github.com/USERNAME/Portfolio.git (fetch)
+origin  https://github.com/USERNAME/Portfolio.git (push)
+
+
+Step 5: Rename the current branch to main.
+git branch -M main
+
+
+Step 6: Push files to GitHub.
+git push -u origin main
+
+
+You may be asked to authenticate through your browser.
+
+Step 7: Pull changes from GitHub.
+git pull origin main
+
+
+Step 8: Clone a repository.
+
+Move outside your existing project folder and execute:
+git clone https://github.com/USERNAME/Portfolio.git
+
+
+Step 9: Check commit history.
+git log --oneline
+
+
+Step 10: Check repository status.
+git status
+
+
+5. Expected output
+
+
+
+
+
+
+
+
+osu-codeclub.github.io
+
+
+- Local repository connected to GitHub.
+- Files successfully uploaded.
+- Changes synchronized.
+- Repository successfully cloned.
+6. Conclusion
+Thus, GitHub operations were performed successfully to synchronize local and remote repositories and manage source code versions.
+
+
+Experiment 3: Creating Jenkins Pipelines
+CO2
+1. Aim
+To create and execute Jenkins pipelines using both scripted and declarative pipeline syntax for automating the software development process.
+2. Required software
+- Java JDK
+- Jenkins
+- Git
+- Web browser
+- VS Code (optional)
+3. Related theory
+Jenkins is an open-source automation server used to automate software building, testing and deployment.
+
+A CI/CD pipeline automates the process of:
+1. Writing code.
+2. Building the application.
+3. Testing the application.
+4. Deploying the application.
+Two types of Jenkins pipelines:
+- Declarative pipeline: Uses a structured format with pipeline, stages and steps.
+- Scripted pipeline: Uses Groovy programming syntax and provides more flexibility.
+4. Procedure
+Step 1: Install Java.
+
+On Ubuntu:
+sudo apt update
+sudo apt install openjdk-17-jdk -y
+
+
+Check Java:
+java -version
+
+
+Step 2: Install Jenkins.
+
+Follow the official installation instructions for your operating system:
+Jenkins installation guideStart Jenkins on Ubuntu:
+sudo systemctl start jenkins
+sudo systemctl enable jenkins
+
+
+Check its status:
+sudo systemctl status jenkins
+
+
+Step 3: Open Jenkins.
+
+Open your browser:
+http://localhost:8080
+
+
+If Jenkins is running on another machine, use that machine's address instead.
+
+Step 4: Unlock Jenkins.
+
+On Ubuntu, retrieve the initial password:
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+
+
+Enter the password on the Jenkins page.
+
+Then:
+1. Select Install suggested plugins.
+2. Create an administrator account.
+3. Finish the setup.
+Step 5: Create a new Jenkins job.
+1. Click New Item.
+2. Enter MyFirstPipeline.
+3. Select Pipeline.
+4. Click OK.
+5. Scroll to the Pipeline section.
+Step 6: Create a Declarative Pipeline.
+
+Select Pipeline script and enter:
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building the application'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing the application'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying the application'
+            }
+        }
+    }
+}
+
+
+
+Click Save and then Build Now.
+
+Step 7: View the output.
+
+Open the build number and select Console Output.
+
+Expected messages:
+Building the application
+Testing the application
+Deploying the application
+Finished: SUCCESS
+
+
+Step 8: Create a Scripted Pipeline.
+
+Create another Pipeline job named ScriptedPipeline.
+
+Enter:
+
+node {
+    stage('Build') {
+        echo 'Building application'
+    }
+
+    stage('Test') {
+        echo 'Testing application'
+    }
+
+    stage('Deploy') {
+        echo 'Deploying application'
+    }
+}
+
+
+
+Click Save → Build Now → Console Output.
+5. Expected output
+
+
+
+
+
+
+
+
+labex.io
+
+
+Both pipelines should execute all three stages successfully.
+6. Conclusion
+Thus, declarative and scripted Jenkins pipelines were created and executed successfully to automate the build, testing and deployment stages.
+
+Experiment 4: Jenkins with Maven for Automated Selenium Testing
+CO2
+1. Aim
+To configure Jenkins with Maven and execute automated Selenium test cases for a web application.
+2. Required software
+- Java JDK
+- Jenkins
+- Apache Maven
+- Selenium WebDriver
+- Google Chrome
+- ChromeDriver (compatible with Chrome)
+- VS Code
+- Internet connection
+3. Related theory
+Maven is a build automation and dependency management tool used mainly for Java projects.
+
+It uses a file called pom.xml to manage project dependencies and build configurations.
+
+Selenium is an automation testing tool used to control web browsers and test web applications.
+
+Jenkins can execute Maven commands automatically to build applications and run Selenium test cases.
+4. Procedure
+Step 1: Install Java.
+java -version
+
+
+If Java is not installed on Ubuntu:
+sudo apt update
+sudo apt install openjdk-17-jdk -y
+
+
+Step 2: Install Maven.
+
+On Ubuntu:
+sudo apt install maven -y
+
+
+Check installation:
+mvn -version
+
+
+Step 3: Create a Maven project.
+
+Create a folder:
+mkdir SeleniumProject
+cd SeleniumProject
+
+
+Create the Maven project structure:
+mkdir -p src/test/java
+
+
+Step 4: Create the pom.xml file.
+
+Inside the SeleniumProject folder, create pom.xml.
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>SeleniumProject</artifactId>
+    <version>1.0</version>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>4.27.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.11.3</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+
+
+Step 5: Create a Selenium test file.
+
+Create:
+src/test/java/GoogleTest.java
+
+
+Enter:
+
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class GoogleTest {
+
+    @Test
+    public void openGoogle() {
+
+        WebDriver driver = new ChromeDriver();
+
+        try {
+            driver.get("https://www.google.com");
+
+            System.out.println(
+                "Page Title: " + driver.getTitle()
+            );
+
+            assertTrue(
+                driver.getTitle().contains("Google")
+            );
+
+        } finally {
+            driver.quit();
+        }
+    }
+}
+
+
+
+Selenium Manager can automatically manage compatible browser drivers in supported setups. Chrome must still be installed, and Jenkins must have access to a graphical browser or suitable headless configuration.
+
+Step 6: Run the test manually.
+
+Inside the project folder:
+mvn clean test
+
+
+Expected output:
+Tests run: 1
+Failures: 0
+Errors: 0
+BUILD SUCCESS
+
+
+Step 7: Configure Maven in Jenkins.
+1. Open Jenkins.
+2. Go to Manage Jenkins.
+3. Open Tools.
+4. Find Maven installations.
+5. Click Add Maven.
+6. Enter the name Maven.
+7. Configure automatic installation or the Maven installation path.
+8. Save.
+Step 8: Create a Jenkins job.
+1. Click New Item.
+2. Enter SeleniumMavenTest.
+3. Select Freestyle project.
+4. Click OK.
+5. Go to Build Steps.
+6. Select Invoke top-level Maven targets.
+7. Select the Maven installation.
+8. Enter:
+clean test
+
+
+9. Save and click Build Now.
+5. Expected output
+- Maven successfully downloads required dependencies.
+- Selenium opens Google.
+- The page title is printed.
+- JUnit reports a successful test.
+- Jenkins displays a successful build.
+6. Conclusion
+Thus, Jenkins was configured with Maven to execute automated Selenium test cases and verify the functionality of a web application.
+
+Experiment 5: Automated Deployment and Testing Using Jenkins and Selenium/JUnit
+CO2
+1. Aim
+To use Jenkins for automated deployment and execution of test cases for Java/Web applications using Selenium or JUnit.
+2. Required software
+- Java JDK
+- Jenkins
+- Maven
+- Git
+- Selenium or JUnit
+- VS Code
+- Web browser
+3. Related theory
+Automated testing checks whether an application works correctly without requiring manual testing every time.
+
+JUnit is a Java testing framework used to write and execute unit tests.
+
+Selenium automates browser interactions for web application testing.
+
+Jenkins combines building, testing and deployment into one automated workflow.
+4. Procedure
+Step 1: Create a Java project using Maven.
+
+Create a folder:
+mkdir JavaApp
+cd JavaApp
+
+
+Create the Maven directory structure:
+mkdir -p src/main/java
+mkdir -p src/test/java
+
+
+Step 2: Create a Java application.
+
+Create:
+src/main/java/Calculator.java
+
+
+Code:
+
+public class Calculator {
+
+    public int add(int a, int b) {
+        return a + b;
+    }
+
+    public int multiply(int a, int b) {
+        return a * b;
+    }
+}
+
+
+
+Step 3: Create a JUnit test case.
+
+Create:
+src/test/java/CalculatorTest.java
+
+
+Code:
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class CalculatorTest {
+
+    @Test
+    public void testAddition() {
+
+        Calculator c = new Calculator();
+
+        assertEquals(10, c.add(5, 5));
+    }
+
+    @Test
+    public void testMultiplication() {
+
+        Calculator c = new Calculator();
+
+        assertEquals(20, c.multiply(5, 4));
+    }
+}
+
+
+
+Step 4: Add JUnit dependency to pom.xml.
+
+Use the JUnit dependency from Experiment 4, along with the Maven Surefire plugin.
+
+Step 5: Run the application tests manually.
+mvn clean test
+
+
+Expected result:
+Tests run: 2
+Failures: 0
+Errors: 0
+BUILD SUCCESS
+
+
+Step 6: Create a Jenkins Pipeline job.
+1. Open Jenkins.
+2. Click New Item.
+3. Enter AutomatedDeployment.
+4. Select Pipeline.
+5. Click OK.
+Step 7: Enter the following pipeline script.
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo 'Getting source code'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'mvn test'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Application deployment stage'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline execution completed'
+        }
+    }
+}
+
+
+
+For Windows Jenkins agents, replace sh with bat.
+
+Step 8: Execute the pipeline.
+
+Click Save → Build Now.
+
+Open Console Output to view the execution.
+
+Step 9: Verify test results.
+
+Open the Jenkins job and check the build status and test results.
+
+For JUnit reporting, configure the pipeline to publish:
+**/target/surefire-reports/*.xml
+
+
+using Jenkins' JUnit report publishing step/plugin.
+5. Expected output
+
+
+
+
+
+
+
+
+notes.kodekloud.com
+
+
+- Source code retrieved.
+- Application successfully built.
+- Two JUnit tests executed.
+- Test reports generated.
+- Deployment stage executed.
+Note: The example deployment stage prints a message. Actual deployment requires a target server or deployment environment and appropriate deployment commands.
+6. Conclusion
+Thus, Jenkins was used to automate the build, testing and deployment workflow of a Java application using Maven and JUnit.
+
+Experiment 6: Docker Architecture and Custom Image Creation
+CO3
+1. Aim
+To understand Docker architecture and container lifecycle, manage Docker images and containers, and create a custom Docker image using a Dockerfile.
+2. Required software
+- Docker Desktop (Windows) or Docker Engine (Linux)
+- VS Code
+- Command Prompt / PowerShell / Terminal
+- Internet connection
+3. Related theory
+Docker is a containerization platform that packages applications and their dependencies into containers.
+
+A container provides an isolated environment to run applications.
+
+Important Docker components:
+- Docker Client: Accepts Docker commands.
+- Docker Daemon: Manages images and containers.
+- Docker Image: Read-only template used to create containers.
+- Docker Container: Running instance of an image.
+- Dockerfile: File containing instructions to build an image.
+- Docker Registry: Stores and distributes images.
+4. Procedure
+Step 1: Install Docker.
+
+Download Docker Desktop:
+Docker Desktop downloadStart Docker Desktop.
+
+Step 2: Check Docker installation.
+docker --version
+
+
+Check Docker information:
+docker info
+
+
+Step 3: Run a test container.
+docker run hello-world
+
+
+Expected output:
+Hello from Docker!
+
+
+Step 4: Download an Nginx image.
+docker pull nginx
+
+
+Step 5: View downloaded images.
+docker images
+
+
+Step 6: Run a container.
+docker run -d -p 8080:80 --name myweb nginx
+
+
+Explanation:
+- -d: Runs in background.
+- -p: Maps host and container ports.
+- 8080:80: Host port 8080 connects to container port 80.
+- --name: Gives the container a name.
+Step 7: View running containers.
+docker ps
+
+
+Step 8: Open the application.
+
+Open your browser:
+http://localhost:8080
+
+
+You should see the Nginx welcome page.
+
+Step 9: Create a custom Docker image.
+
+Create a folder:
+mkdir MyDockerApp
+cd MyDockerApp
+
+
+Create a file named index.html:
+<h1>Welcome to DevSecOps Lab</h1>
+<p>My first Docker application.</p>
+
+
+Create another file named Dockerfile:
+
+FROM nginx:latest
+
+COPY index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+
+
+
+Step 10: Build the custom image.
+docker build -t mywebapp .
+
+
+Step 11: Check the image.
+docker images
+
+
+You should see mywebapp.
+
+Step 12: Run the custom image.
+docker run -d -p 8081:80 --name customweb mywebapp
+
+
+Open:
+http://localhost:8081
+
+
+Your custom webpage should appear.
+
+Step 13: Stop and remove containers.
+docker stop customweb
+docker rm customweb
+
+
+5. Expected output
+
+
+
+
+
+
+
+
+docker.com
+
+
+- Docker installed successfully.
+- Nginx image downloaded.
+- Container created and executed.
+- Custom image built using Dockerfile.
+- Custom website opened in the browser.
+6. Conclusion
+Thus, Docker architecture and container lifecycle were studied, and a custom Docker image was successfully created and executed using a Dockerfile.
+
+Experiment 7: Running Applications Using Docker Containers
+CO3
+1. Aim
+To use Docker containers to execute applications in different environments and understand how containers provide portability and isolation.
+2. Required software
+- Docker Desktop / Docker Engine
+- Command Prompt / PowerShell / Terminal
+- Internet connection
+3. Related theory
+Docker allows applications to run inside isolated containers.
+
+Containers contain the application and the dependencies required to execute it.
+
+Advantages:
+- Portability across environments.
+- Faster application deployment.
+- Isolation between applications.
+- Efficient resource utilization.
+- Consistent application execution.
+4. Procedure
+Step 1: Check Docker.
+docker --version
+
+
+Step 2: Run an Ubuntu container.
+docker run -it ubuntu bash
+
+
+This opens an interactive Ubuntu terminal inside the container.
+
+Step 3: Execute commands inside Ubuntu.
+cat /etc/os-release
+
+
+Update packages:
+apt update
+
+
+Exit the container:
+exit
+
+
+Step 4: Run an Alpine Linux container.
+docker run -it alpine sh
+
+
+Check the operating system:
+cat /etc/os-release
+
+
+Exit:
+exit
+
+
+Step 5: Run an Nginx web server.
+docker run -d -p 8082:80 --name nginxserver nginx
+
+
+Step 6: Verify the container.
+docker ps
+
+
+Step 7: Open the web application.
+http://localhost:8082
+
+
+You should see the Nginx welcome page.
+
+Step 8: View all containers.
+docker ps -a
+
+
+Step 9: Stop the Nginx container.
+docker stop nginxserver
+
+
+Step 10: Remove the container.
+docker rm nginxserver
+
+
+Step 11: View available images.
+docker images
+
+
+5. Expected output
+- Ubuntu container executed successfully.
+- Alpine container executed successfully.
+- Nginx web server executed successfully.
+- Different operating system environments were accessed.
+- Container lifecycle commands executed successfully.
+6. Conclusion
+Thus, Docker containers were used to run applications in different environments, demonstrating portability, isolation and simplified application deployment.
+
+Experiment 8: Application Security Testing Using Snyk and SonarQube
+CO3
+1. Aim
+To perform application and code security testing using Snyk and static code analysis using SonarQube to identify vulnerabilities and coding issues.
+2. Required software
+- VS Code
+- Node.js (for the sample Node.js project)
+- Git
+- Snyk account / Snyk CLI
+- SonarQube Server
+- SonarScanner
+- Web browser
+3. Related theory
+Snyk is a security tool used to identify vulnerabilities in application dependencies, source code and other components.
+
+SonarQube is a code quality and security analysis platform that detects bugs, vulnerabilities and code smells.
+
+SAST (Static Application Security Testing) examines source code without executing the application.
+
+Important terms:
+- Vulnerability: A weakness that can be exploited.
+- Code smell: Code that may indicate a maintainability problem.
+- Dependency: An external library used by an application.
+- Static analysis: Examining code without running it.
+4. Procedure
+Part A: Using Snyk
+Step 1: Create a sample Node.js project.
+mkdir SecurityProject
+cd SecurityProject
+npm init -y
+
+
+Step 2: Install a sample dependency.
+npm install express
+
+
+Step 3: Install Snyk CLI.
+npm install -g snyk
+
+
+Check installation:
+snyk --version
+
+
+Step 4: Authenticate with Snyk.
+snyk auth
+
+
+A browser window will open. Sign in to your Snyk account and authorize the CLI.
+
+Step 5: Scan the project.
+snyk test
+
+
+Snyk checks project dependencies for known vulnerabilities.
+
+Step 6: View the results.
+
+The terminal displays information such as:
+- Vulnerability details.
+- Severity levels.
+- Affected dependencies.
+- Suggested fixes, when available.
+Part B: Using SonarQube
+Step 1: Start SonarQube using Docker.
+
+For a simple local lab setup:
+docker run -d --name sonarqube -p 9000:9000 sonarqube:lts-community
+
+
+Wait for the server to become ready.
+
+Step 2: Open SonarQube.
+http://localhost:9000
+
+
+Log in using the initial credentials:
+Username: admin
+Password: admin
+
+
+Change the password when prompted.
+
+Step 3: Create a project.
+1. Click Create Project.
+2. Select Manually.
+3. Enter project name SecurityProject.
+4. Generate a project token.
+5. Save the token securely.
+Step 4: Install SonarScanner.
+
+Download the scanner from:
+SonarScanner documentationConfigure it according to your operating system.
+
+Step 5: Create a sample source file.
+
+Inside your project, create example.js.
+function calculate(a, b) {
+    var result = a + b;
+    console.log(result);
+}
+
+calculate(10, 20);
+
+
+Step 6: Create a sonar-project.properties file.
+sonar.projectKey=SecurityProject
+sonar.projectName=SecurityProject
+sonar.sources=.
+sonar.sourceEncoding=UTF-8
+
+
+Step 7: Run SonarScanner.
+
+From the project folder:
+sonar-scanner -Dsonar.host.url=http://localhost:9000 -Dsonar.token=YOUR_TOKEN
+
+
+Replace YOUR_TOKEN with the token generated in SonarQube.
+
+Step 8: View the analysis.
+
+Open:
+http://localhost:9000
+
+
+Select your project.
+
+Check:
+- Bugs
+- Vulnerabilities
+- Code Smells
+- Security Hotspots
+- Quality Gate
+5. Expected output
+
+
+
+
+
+
+
+
+docs.sonarsource.com
+
+
+Snyk displays dependency vulnerability information, while SonarQube displays static code analysis results.
+
+The number of vulnerabilities or bugs depends on the project and tool versions. A clean scan does not guarantee that the application is completely secure.
+6. Conclusion
+Thus, application security testing was performed using Snyk and static code analysis was performed using SonarQube to identify potential vulnerabilities and improve code quality.
+
+
+Experiment 9: Threat Modelling Using OWASP Threat Dragon
+CO3
+1. Aim
+To create threat models and identify potential vulnerabilities in a system using OWASP Threat Dragon.
+2. Required software
+- OWASP Threat Dragon
+- Web browser
+- VS Code (optional)
+- Internet connection
+3. Related theory
+Threat Modelling is the process of identifying possible security threats in a system before attackers can exploit them.
+
+It helps developers understand:
+- What needs protection.
+- Where vulnerabilities may exist.
+- How attackers may target the system.
+- What security measures should be implemented.
+OWASP Threat Dragon is an open-source threat modelling tool used to create diagrams and identify security threats.
+
+Important concepts:
+- Asset: Something valuable that needs protection.
+- Threat: A possible danger to the system.
+- Vulnerability: A weakness in the system.
+- Mitigation: A security measure used to reduce risk.
+- DFD: Data Flow Diagram, showing how information moves through a system.
+STRIDE Model
+STRIDE is a threat identification framework.
+Letter	Threat	Meaning
+S	Spoofing	Pretending to be another user
+T	Tampering	Unauthorized modification of data
+R	Repudiation	Denying an action
+I	Information Disclosure	Exposing confidential information
+D	Denial of Service	Making a service unavailable
+E	Elevation of Privilege	Gaining unauthorized permissions
+
+4. Procedure
+Step 1: Open OWASP Threat Dragon.
+
+Visit:
+OWASP Threat DragonYou can use the supported web version or install its desktop application.
+
+Step 2: Create a new threat model.
+1. Open Threat Dragon.
+2. Select Create New Model.
+3. Enter the model name:
+Online Banking System
+
+
+4. Enter a short description:
+Threat modelling of an online banking application.
+
+
+Step 3: Create a data flow diagram.
+
+Consider an online banking application.
+
+Add the following components:
+- User
+- Web Application
+- Application Server
+- Database
+Connect them using data-flow arrows.
+
+
+
+
+
+
+
+
+medium.com
+
+
+Step 4: Identify system components.
+
+Define the following:
+Component	Description
+User	Person accessing the banking system
+Web Application	Interface used by the customer
+Application Server	Processes banking requests
+Database	Stores customer and transaction data
+
+Step 5: Identify potential threats.
+
+Use STRIDE to identify threats.
+Component	Possible threat	Mitigation
+User login	Spoofing	Multi-factor authentication
+Web application	Tampering	Input validation
+Database	Information disclosure	Encryption
+Application server	Denial of Service	Rate limiting
+Transaction logs	Repudiation	Audit logging
+User permissions	Elevation of privilege	Role-based access control
+
+Step 6: Add threats in Threat Dragon.
+1. Select a component or data flow.
+2. Open its threat section.
+3. Add the identified threat.
+4. Select the appropriate STRIDE category.
+5. Add its description.
+6. Add the suggested mitigation.
+Step 7: Review the threat model.
+
+Check that:
+- All components are included.
+- Data flows are correctly connected.
+- Threats are identified.
+- Mitigation measures are documented.
+Step 8: Save the model.
+
+Save or export the threat model using the available options.
+5. Expected output
+
+
+
+
+
+
+
+
+medium.com
+
+
+The expected result is a threat model containing:
+- System architecture diagram.
+- Data flow between components.
+- Identified security threats.
+- STRIDE classifications.
+- Suggested mitigation techniques.
+6. Conclusion
+Thus, threat modelling was successfully performed using OWASP Threat Dragon to identify potential security threats and recommend suitable mitigation techniques for an online banking system.
+
+Experiment 10: Micro Project – End-to-End DevOps Workflow
+CO1 + CO2 + CO3
+1. Aim
+To design and implement an end-to-end DevOps workflow for application development, deployment and monitoring using Git, GitHub, Jenkins, Docker, Ansible, Prometheus and Terraform.
+2. Required software
+Software	Purpose
+Git	Version control
+GitHub	Source code hosting
+Jenkins	CI/CD automation
+Docker	Application containerization
+Ansible	Automated deployment
+Prometheus	Application and system monitoring
+Terraform	Infrastructure provisioning
+VS Code	Writing application code
+AWS/GCP/Azure	Cloud infrastructure
+
+3. Related theory
+DevOps is a combination of Development and Operations. It aims to automate and simplify software development, testing and deployment.
+
+DevSecOps integrates security into the DevOps process.
+
+The experiment combines several tools:
+1. Git and GitHub manage source code.
+2. Jenkins automates building and testing.
+3. Docker packages the application into a container.
+4. Ansible automates deployment.
+5. Prometheus monitors system performance.
+6. Terraform provisions cloud infrastructure.
+4. Procedure
+We will use a simple Python Flask application as an example.
+Step 1: Create the project
+Open the terminal:
+mkdir DevOpsProject
+cd DevOpsProject
+
+
+Create these files:
+DevOpsProject/
+│
+├── app.py
+├── requirements.txt
+├── Dockerfile
+├── Jenkinsfile
+└── ansible/
+    └── deploy.yml
+
+
+Step 2: Create the Flask application
+Create app.py:
+from flask import Flaskapp = Flask(__name__)@app.route("/")def home():    return "Welcome to DevOps Lab!"@app.route("/health")def health():    return {"status": "healthy"}if __name__ == "__main__":    app.run(host="0.0.0.0", port=5000)
+
+
+
+Step 3: Create requirements.txt
+flask
+gunicorn
+
+
+Step 4: Test the application locally
+Install dependencies:
+pip install -r requirements.txt
+
+
+Run:
+python app.py
+
+
+Open:
+http://localhost:5000
+
+
+Expected output:
+Welcome to DevOps Lab!
+
+
+Step 5: Upload the project to GitHub
+Initialize Git:
+git init
+
+
+Add files:
+git add .
+
+
+Commit:
+git commit -m "Initial DevOps project"
+
+
+Create a GitHub repository named DevOpsProject.
+
+Connect the repository:
+git remote add origin https://github.com/USERNAME/DevOpsProject.git
+
+
+Push:
+git branch -M main
+git push -u origin main
+
+
+Step 6: Create a Dockerfile
+Create a file named Dockerfile.
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+
+EXPOSE 5000
+
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
+
+
+
+Build the Docker image:
+docker build -t devops-app .
+
+
+Run the container:
+docker run -d -p 5000:5000 --name devops-container devops-app
+
+
+Check:
+docker ps
+
+
+Open:
+http://localhost:5000
+
+
+Step 7: Create a Jenkins pipeline
+Open Jenkins:
+http://localhost:8080
+
+
+Create a Pipeline job called DevOpsProject.
+
+Enter the following Jenkinsfile:
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/USERNAME/DevOpsProject.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'python3 -m compileall app.py'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'python3 -m pip install -r requirements.txt'
+                sh 'python3 -c "from app import app; print(app.test_client().get("/health").status_code)"'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t devops-app .'
+            }
+        }
+    }
+}
+
+
+
+For this example, configure Jenkins with Python, Docker access and the required permissions. In a production setup, use a proper test suite and securely managed credentials.
+
+Save and click Build Now.
+Step 8: Automate deployment using Ansible
+Install Ansible on the control machine:
+sudo apt update
+sudo apt install ansible -y
+
+
+Check:
+ansible --version
+
+
+Create ansible/deploy.yml:
+
+---
+- name: Deploy Docker application
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Pull application image
+      community.docker.docker_image:
+        name: devops-app
+        source: pull
+
+    - name: Run application container
+      community.docker.docker_container:
+        name: devops-container
+        image: devops-app
+        state: started
+        restart_policy: always
+        published_ports:
+          - "5000:5000"
+
+
+
+This playbook assumes the image is available in a registry and that the required Docker Ansible collection and Python Docker SDK are installed on the target.
+
+Install the collection:
+ansible-galaxy collection install community.docker
+
+
+Create an inventory file named inventory.ini:
+[webservers]
+server1 ansible_host=YOUR_SERVER_IP ansible_user=ubuntu
+
+
+Replace the server IP with your actual deployment server address.
+
+Run:
+ansible-playbook -i inventory.ini ansible/deploy.yml
+
+
+Step 9: Monitor the application using Prometheus
+Prometheus is used to collect and monitor metrics.
+
+Run Prometheus through Docker:
+docker run -d -p 9090:9090 --name prometheus prom/prometheus
+
+
+Open:
+http://localhost:9090
+
+
+Prometheus can collect system and application metrics when suitable exporters and scrape configurations are configured. Simply starting the container does not automatically monitor your Flask application.
+Step 10: Provision infrastructure using Terraform
+Install Terraform:
+Terraform installation guideCheck:
+terraform -version
+
+
+Create a file called main.tf.
+
+For a simple local demonstration:
+
+terraform {
+  required_providers {
+    local = {
+      source = "hashicorp/local"
+    }
+  }
+}
+
+resource "local_file" "project_info" {
+  filename = "deployment.txt"
+  content  = "DevOps infrastructure setup completed"
+}
+
+
+
+Initialize Terraform:
+terraform init
+
+
+Validate configuration:
+terraform validate
+
+
+Preview changes:
+terraform plan
+
+
+Apply:
+terraform apply
+
+
+Type:
+yes
+
+
+Verify that deployment.txt was created.
+
+Note: This is a local Terraform demonstration of infrastructure-as-code. Actual cloud infrastructure provisioning requires a cloud provider configuration, credentials and appropriate resource definitions.
+5. Expected output
+
+
+
+
+
+
+
+
+medium.com
+
+
+The expected result is:
+- Application developed and tested.
+- Source code uploaded to GitHub.
+- Jenkins pipeline executed.
+- Docker image created.
+- Application deployed using Ansible.
+- Prometheus monitoring interface accessed.
+- Terraform configuration initialized and applied.
+6. Conclusion
+Thus, an end-to-end DevOps workflow was designed and implemented using Git, GitHub, Jenkins, Docker, Ansible, Prometheus and Terraform to automate application development, deployment and monitoring.
